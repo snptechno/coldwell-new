@@ -97,9 +97,9 @@
 .cb-logo{display:inline-flex;background:#fff;border-radius:14px;padding:6px 10px;flex:none;}
 .cb-logo img{width:74px;height:60px;object-fit:contain;}
 /* header lockup: the artwork carries its own light-grey ground, so the chip matches it */
-.cb-logo--lockup{background:#f6f6f6;padding:6px 14px;}
+.cb-logo--lockup{background:#f6f6f6;padding:8px 22px;}
 .cb-logo--lockup picture{display:block;}
-.cb-logo--lockup img{width:auto;height:72px;display:block;}
+.cb-logo--lockup img{width:auto;height:84px;display:block;}
 .cb-menu{display:flex;align-items:center;gap:4px;padding:6px;border-radius:var(--cb-r-pill);}
 .cb-menu>li{position:relative;}
 .cb-menu a,.cb-menu__btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:var(--cb-r-pill);border:0;background:none;cursor:pointer;
@@ -284,7 +284,7 @@ body.cb-lock{overflow:hidden;}
 .cb-footer__grid{display:flex;justify-content:space-between;gap:40px;}
 .cb-footer__brand{display:flex;flex-direction:column;gap:14px;font:normal 14px/1.5 var(--cb-medium);color:rgba(255,255,255,.7);max-width:260px;}
 .cb-footer__brand .cb-logo{border-radius:12px;align-self:flex-start;margin-bottom:2px;}
-.cb-footer__brand .cb-logo img{width:auto;height:72px;max-width:100%;}
+.cb-footer__brand .cb-logo img{width:auto;height:80px;max-width:100%;}
 .cb-footer__brand a{text-decoration:none;}
 .cb-footer__brand a:hover{color:#fff;}
 .cb-footer h2{font:normal 17px/1.2 var(--cb-bold);color:#fff;margin-bottom:16px;}
@@ -363,8 +363,8 @@ body.cb-lock{overflow:hidden;}
   .cb-statement{font-size:20px;}
   .cb-logo{padding:5px 8px;border-radius:12px;}
   .cb-logo img{width:54px;height:44px;}
-  .cb-logo--lockup{padding:4px;border-radius:10px;}
-  .cb-logo--lockup img{width:auto;height:56px;}
+  .cb-logo--lockup{padding:5px 8px;border-radius:10px;}
+  .cb-logo--lockup img{width:auto;height:60px;}
   .cb-nav__actions .cb-pill{display:none;}
   .cb-burger{width:44px;height:44px;}
   .cb-hero__card{padding:16px 20px 28px;gap:110px;}
