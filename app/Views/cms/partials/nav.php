@@ -21,14 +21,15 @@ $tgt   = static fn (array $m): string => $m['new_tab'] ? ' target="_blank" rel="
 $ctaLbl = Cms::setting('nav_cta_label');
 $ctaUrl = Cms::setting('nav_cta_url');
 $cta    = $ctaLbl !== '' && CmsUrl::href($ctaUrl) !== '' ? cb_pill($ctaLbl, $ctaUrl, 'gold') : '';
-$logo   = '<a class="cb-logo" href="' . esc(site_url('/'), 'attr') . '" aria-label="Coldwell Banker India — home">' . "\n"
-        . '      <img src="' . esc(base_url('assets/images/home-v2/logo.png'), 'attr') . '" alt="Coldwell Banker India" width="74" height="60">' . "\n"
-        . '    </a>';
+// Full lockup (CB mark + wordmark) on wide screens; the square CB mark alone on phones.
+$logo   = '<a class="cb-logo cb-logo--lockup" href="' . esc(site_url('/'), 'attr') . '" aria-label="Coldwell Banker India — home">'
+        . '<picture>'
+        . '<source media="(max-width: 767px)" srcset="' . esc(base_url('assets/images/home-v2/logo-mark.png'), 'attr') . '" width="327" height="357">'
+        . '<img src="' . esc(base_url('assets/images/home-v2/logo-full.png'), 'attr') . '" alt="Coldwell Banker India" width="1340" height="385">'
+        . '</picture></a>';
 ?>
 <header class="cb-nav">
-  <a class="cb-logo" href="<?= esc(site_url('/'), 'attr') ?>" aria-label="Coldwell Banker India — home">
-    <img src="<?= esc(base_url('assets/images/home-v2/logo.png'), 'attr') ?>" alt="Coldwell Banker India" width="74" height="60">
-  </a>
+  <?= $logo ?>
   <?php if ($menu !== []): ?>
   <nav aria-label="Main">
     <ul class="cb-menu cb-glass">

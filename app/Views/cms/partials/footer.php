@@ -40,8 +40,8 @@ $tgt       = static fn (array $m): string => $m['new_tab'] ? ' target="_blank" r
   <div class="cb-wrap">
     <div class="cb-footer__grid">
       <div class="cb-footer__brand">
-        <a class="cb-logo" href="<?= esc(site_url('/'), 'attr') ?>" aria-label="Coldwell Banker India — home">
-          <img src="<?= esc(base_url('assets/images/home-v2/logo.png'), 'attr') ?>" alt="Coldwell Banker India" width="84" height="68" loading="lazy">
+        <a class="cb-logo cb-logo--lockup" href="<?= esc(site_url('/'), 'attr') ?>" aria-label="Coldwell Banker India — home">
+          <img src="<?= esc(base_url('assets/images/home-v2/logo-full.png'), 'attr') ?>" alt="Coldwell Banker India" width="1340" height="385" loading="lazy">
         </a>
         <?php if ($email !== ''): ?><?php if (filter_var($email, FILTER_VALIDATE_EMAIL)): ?><a href="mailto:<?= esc($email, 'attr') ?>"><?= esc($email) ?></a><?php else: ?><span><?= esc($email) ?></span><?php endif ?><?php endif ?>
         <?php if ($phone !== ''): ?><?php if (strlen($tel) >= 3): ?><a href="tel:<?= esc($tel, 'attr') ?>"><?= esc($phone) ?></a><?php else: ?><span><?= esc($phone) ?></span><?php endif ?><?php endif ?>
