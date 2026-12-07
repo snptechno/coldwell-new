@@ -98,7 +98,7 @@
 .cb-logo img{width:74px;height:60px;object-fit:contain;}
 /* header lockup: the artwork carries its own light-grey ground, so the chip matches it */
 .cb-logo--lockup{background:#f6f6f6;padding:8px 22px;}
-.cb-logo--lockup picture{display:block;}
+.cb-logo--lockup img{object-fit:contain;max-width:100%;}
 .cb-logo--lockup img{width:auto;height:84px;display:block;}
 .cb-menu{display:flex;align-items:center;gap:4px;padding:6px;border-radius:var(--cb-r-pill);}
 .cb-menu>li{position:relative;}
@@ -364,7 +364,7 @@ body.cb-lock{overflow:hidden;}
   .cb-logo{padding:5px 8px;border-radius:12px;}
   .cb-logo img{width:54px;height:44px;}
   .cb-logo--lockup{padding:5px 8px;border-radius:10px;}
-  .cb-logo--lockup img{width:auto;height:60px;}
+  .cb-logo--lockup img{width:auto;height:48px;}
   .cb-nav__actions .cb-pill{display:none;}
   .cb-burger{width:44px;height:44px;}
   .cb-hero__card{padding:16px 20px 28px;gap:110px;}

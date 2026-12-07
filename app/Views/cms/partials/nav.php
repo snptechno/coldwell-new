@@ -21,12 +21,10 @@ $tgt   = static fn (array $m): string => $m['new_tab'] ? ' target="_blank" rel="
 $ctaLbl = Cms::setting('nav_cta_label');
 $ctaUrl = Cms::setting('nav_cta_url');
 $cta    = $ctaLbl !== '' && CmsUrl::href($ctaUrl) !== '' ? cb_pill($ctaLbl, $ctaUrl, 'gold') : '';
-// Full lockup (CB mark + wordmark) on wide screens; the square CB mark alone on phones.
+// Full lockup (CB mark + wordmark) at every width — the artwork is never split or cropped.
 $logo   = '<a class="cb-logo cb-logo--lockup" href="' . esc(site_url('/'), 'attr') . '" aria-label="Coldwell Banker India — home">'
-        . '<picture>'
-        . '<source media="(max-width: 767px)" srcset="' . esc(base_url('assets/images/home-v2/logo-mark.png'), 'attr') . '" width="327" height="357">'
         . '<img src="' . esc(base_url('assets/images/home-v2/logo-full.png'), 'attr') . '" alt="Coldwell Banker India" width="1340" height="385">'
-        . '</picture></a>';
+        . '</a>';
 ?>
 <header class="cb-nav">
   <?= $logo ?>
