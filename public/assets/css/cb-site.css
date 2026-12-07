@@ -93,7 +93,10 @@
 @media (prefers-reduced-motion:reduce){ .cb-track{scroll-behavior:auto;} }
 
 /* ---------- header / nav ---------- */
-.cb-nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.cb-nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+/* the full logo lockup is wide: below 1600px the header CTA steps aside so the menu fits on one line */
+@media (min-width:1200px) and (max-width:1599px){ .cb-nav__actions .cb-pill{display:none;} .cb-nav .cb-menu a,.cb-nav .cb-menu__btn{padding:10px 14px;} }
+@media (min-width:1200px) and (max-width:1439px){ .cb-nav .cb-logo--lockup{padding:8px 14px;} .cb-nav .cb-logo--lockup img{height:64px;} }
 .cb-logo{display:inline-flex;background:#fff;border-radius:14px;padding:6px 10px;flex:none;}
 .cb-logo img{width:74px;height:60px;object-fit:contain;}
 /* header lockup: the artwork carries its own light-grey ground, so the chip matches it */
