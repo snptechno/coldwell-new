@@ -72,6 +72,8 @@ $render = static function (array $block, int $index) use (&$seen, $page, $is_hom
   <meta name="theme-color" content="#0F1F3D">
   <link rel="canonical" href="<?= esc($canonical, 'attr') ?>">
   <link rel="shortcut icon" href="<?= esc(base_url('assets/images/favicon.ico'), 'attr') ?>">
+  <link rel="icon" type="image/png" sizes="32x32" href="<?= esc(base_url('assets/images/favicon-32.png'), 'attr') ?>">
+  <link rel="apple-touch-icon" href="<?= esc(base_url('assets/images/apple-touch-icon.png'), 'attr') ?>">
   <?php if ($heroImg !== '' && ($hw = CmsUrl::webpUrl($heroImg)) !== ''): ?>
   <?php /* same srcset/sizes as the hero <picture>, so phones preload the small variant instead of the full image */ ?>
   <link rel="preload" as="image" href="<?= esc($hw, 'attr') ?>" imagesrcset="<?= esc(cb_webp_srcset($heroImg, $hw), 'attr') ?>" imagesizes="100vw" type="image/webp" fetchpriority="high">

@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
 <?php endif; ?>
 <link rel="shortcut icon" href="<?php echo base_url(); ?>assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="<?php echo base_url(); ?>assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="<?php echo base_url(); ?>assets/images/apple-touch-icon.png">
 <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/css/reset.css" />
 <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/css/jquery.sliding_menu.css">
 <link rel="stylesheet" type="text/css" href="<?php echo base_url(); ?>assets/css/owl.carousel.css">

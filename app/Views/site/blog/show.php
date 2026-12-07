@@ -10,6 +10,8 @@ $asset = static fn (string $f): string => base_url($f) . '?v=' . @filemtime(FCPA
   <?= $this->include('partials/seo_meta') ?>
   <meta name="theme-color" content="#0F1F3D">
   <link rel="shortcut icon" href="<?= esc(base_url('assets/images/favicon.ico'), 'attr') ?>">
+  <link rel="icon" type="image/png" sizes="32x32" href="<?= esc(base_url('assets/images/favicon-32.png'), 'attr') ?>">
+  <link rel="apple-touch-icon" href="<?= esc(base_url('assets/images/apple-touch-icon.png'), 'attr') ?>">
   <link rel="stylesheet" href="<?= esc($asset('assets/css/fonts.css'), 'attr') ?>">
   <link rel="stylesheet" href="<?= esc($asset('assets/css/cb-site.css'), 'attr') ?>">
   <link rel="stylesheet" href="<?= esc($asset('assets/css/blog.css'), 'attr') ?>">
