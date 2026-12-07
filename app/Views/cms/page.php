@@ -85,7 +85,7 @@ $render = static function (array $block, int $index) use (&$seen, $page, $is_hom
   <script>document.documentElement.classList.remove('no-js');</script>
   <script type="application/ld+json"><?= json_encode([
       '@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'Coldwell Banker India',
-      'url' => site_url('/'), 'logo' => base_url('assets/images/home-v2/logo.png'),
+      'url' => site_url('/'), 'logo' => base_url('assets/images/home-v2/logo-mark-512.png'),
       'sameAs' => $sameAs,
   ], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <?= $this->include('partials/tracking') ?>

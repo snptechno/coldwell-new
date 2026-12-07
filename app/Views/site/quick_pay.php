@@ -2,7 +2,7 @@
 helper('cb');
 $asset   = static fn (string $f): string => base_url($f) . '?v=' . @filemtime(FCPATH . $f);
 $rzpKey  = (string) env('razorpay.keyId', '');
-$logoUrl = base_url('assets/images/home-v2/logo.png');
+$logoUrl = base_url('assets/images/home-v2/logo-mark-512.png');
 ?>
 <!doctype html>
 <html lang="en">

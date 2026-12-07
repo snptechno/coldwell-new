@@ -178,7 +178,7 @@ class Blog extends BaseController
                     'publisher'        => [
                         '@type' => 'Organization',
                         'name'  => self::SITE_NAME,
-                        'logo'  => ['@type' => 'ImageObject', 'url' => base_url('assets/images/logo.png')],
+                        'logo'  => ['@type' => 'ImageObject', 'url' => base_url('assets/images/home-v2/logo-mark-512.png')],
                     ],
                     'articleSection'   => $post['category_name'] ?? null,
                     'keywords'         => $post['meta_keywords'] ?: null,
