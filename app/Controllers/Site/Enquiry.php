@@ -80,12 +80,12 @@ class Enquiry extends BaseController
                 'interested_in' => $interestedIn,
             ]);
 
-            $html = '<html><body>'
-                . '<p>Name : ' . esc($name) . '</p>'
-                . '<p>Email : ' . esc($email) . '</p>'
-                . '<p>Mobile No. : ' . esc($phone) . '</p>'
-                . '<p>Interested in : ' . esc($interestedIn) . '</p>'
-                . '</body></html>';
+            $html = $this->leadEmail('Lead for Coldwell Banker India (Landing Page)', [
+                'Name'          => $name,
+                'Email'         => $email,
+                'Mobile No.'    => $phone,
+                'Interested in' => $interestedIn,
+            ]);
 
             $this->mailer->send(
                 ['info@coldwellbanker.in'],
@@ -128,13 +128,13 @@ class Enquiry extends BaseController
             'interested_in' => $interest,
         ]);
 
-        $html = '<html><body>'
-            . '<p>Name : ' . esc($name) . '</p>'
-            . '<p>Email : ' . esc($email) . '</p>'
-            . '<p>Mobile No. : ' . esc($phone) . '</p>'
-            . ($interest !== '' ? '<p>Interested in : ' . esc($interest) . '</p>' : '')
-            . '<p>Message : ' . nl2br(esc($message)) . '</p>'
-            . '</body></html>';
+        $html = $this->leadEmail('Contact Enquiry', [
+            'Name'          => $name,
+            'Email'         => $email,
+            'Mobile No.'    => $phone,
+            'Interested in' => $interest !== '' ? $interest : null,
+            'Message'       => $message,
+        ]);
 
         $this->mailer->send(
             ['info@coldwellbanker.in'],
@@ -184,12 +184,12 @@ class Enquiry extends BaseController
             'interested_in' => $interestStr,
         ]);
 
-        $html = '<html><body>'
-            . '<p>Name : ' . esc($name) . '</p>'
-            . '<p>Email : ' . esc($email) . '</p>'
-            . '<p>Mobile No. : ' . esc($phone) . '</p>'
-            . '<p>Interest In : ' . esc($interestStr) . '</p>'
-            . '</body></html>';
+        $html = $this->leadEmail('Lead details', [
+            'Name'        => $name,
+            'Email'       => $email,
+            'Mobile No.'  => $phone,
+            'Interest In' => $interestStr,
+        ]);
 
         $this->mailer->send(
             ['info@coldwellbanker.in'],
@@ -243,14 +243,14 @@ class Enquiry extends BaseController
             'location'   => $location,
         ]);
 
-        $html = '<html><body>'
-            . '<p>Name : ' . esc($name) . '</p>'
-            . '<p>Email : ' . esc($email) . '</p>'
-            . '<p>Mobile No. : ' . esc($phone) . '</p>'
-            . ($profession !== '' ? '<p>Profession : ' . esc($profession) . '</p>' : '')
-            . '<p>Interested in : ' . esc($industry) . '</p>'
-            . '<p>Location : ' . esc($location) . '</p>'
-            . '</body></html>';
+        $html = $this->leadEmail('Lead for Coldwell Banker Franchisee', [
+            'Name'          => $name,
+            'Email'         => $email,
+            'Mobile No.'    => $phone,
+            'Profession'    => $profession !== '' ? $profession : null,
+            'Interested in' => $industry,
+            'Location'      => $location,
+        ]);
 
         $this->mailer->send(
             ['info@coldwellbanker.in', 'pradeep.maurya@coldwellbanker.in'],
@@ -318,12 +318,12 @@ class Enquiry extends BaseController
         ]);
 
         $franchiseTitle = (string) ($franchise['title'] ?? 'Franchisee #' . $franchiseId);
-        $html           = '<html><body>'
-            . '<p>Name : ' . esc($name) . '</p>'
-            . '<p>Email : ' . esc($email) . '</p>'
-            . '<p>Mobile No. : ' . esc($phone) . '</p>'
-            . '<p>Interested in : ' . esc($interestStr) . '</p>'
-            . '</body></html>';
+        $html           = $this->leadEmail('Enquiry For ' . $franchiseTitle, [
+            'Name'          => $name,
+            'Email'         => $email,
+            'Mobile No.'    => $phone,
+            'Interested in' => $interestStr,
+        ]);
 
         $this->mailer->send(
             ['info@coldwellbanker.in'],
@@ -374,13 +374,13 @@ class Enquiry extends BaseController
             'created_on' => date('Y-m-d H:i:s'),
         ]);
 
-        $html = '<html><body>'
-            . '<p>Name : ' . esc($name) . '</p>'
-            . '<p>Email : ' . esc($email) . '</p>'
-            . '<p>Mobile No. : ' . esc($phone) . '</p>'
-            . '<p>Country : ' . esc($country) . '</p>'
-            . '<p>Message : ' . esc($message) . '</p>'
-            . '</body></html>';
+        $html = $this->leadEmail('NRI Lead details', [
+            'Name'       => $name,
+            'Email'      => $email,
+            'Mobile No.' => $phone,
+            'Country'    => $country,
+            'Message'    => $message,
+        ]);
 
         $this->mailer->send(
             ['info@coldwellbanker.in'],
@@ -443,15 +443,15 @@ class Enquiry extends BaseController
             'created_on' => date('Y-m-d H:i:s'),
         ]);
 
-        $html = '<html><body>'
-            . '<p>Name : ' . esc($name) . '</p>'
-            . '<p>Email : ' . esc($email) . '</p>'
-            . '<p>Mobile No. : ' . esc($phone) . '</p>'
-            . '<p>Country : ' . esc($country) . '</p>'
-            . '<p>Interested in : ' . esc($interest !== '' ? $interest : '-') . '</p>'
-            . '<p>Preferred city : ' . esc($city !== '' ? $city : '-') . '</p>'
-            . ($note !== '' ? '<p>Message : ' . nl2br(esc($note)) . '</p>' : '')
-            . '</body></html>';
+        $html = $this->leadEmail('NRI Lead details', [
+            'Name'           => $name,
+            'Email'          => $email,
+            'Mobile No.'     => $phone,
+            'Country'        => $country,
+            'Interested in'  => $interest,
+            'Preferred city' => $city,
+            'Message'        => $note !== '' ? $note : null,
+        ]);
 
         $this->mailer->send(['info@coldwellbanker.in'], 'NRI Lead details', $html, $email, $name);
 
@@ -615,15 +615,15 @@ class Enquiry extends BaseController
         $positionName = (string) ($job['position'] ?? 'Position #' . $jobId);
         $fullName     = trim($firstName . ' ' . $lastName);
 
-        $html = '<html><body>'
-            . '<p>Position : ' . esc($positionName) . '</p>'
-            . '<p>Name : ' . esc($fullName) . '</p>'
-            . '<p>Gender : ' . esc(ucfirst($gender)) . '</p>'
-            . '<p>Mobile No. : ' . esc($mobile) . '</p>'
-            . '<p>Phone No : ' . esc($phone) . '</p>'
-            . '<p>Email : ' . esc($email) . '</p>'
-            . '<p>Address : ' . esc($address) . '</p>'
-            . '</body></html>';
+        $html = $this->leadEmail('Job Application Details', [
+            'Position'   => $positionName,
+            'Name'       => $fullName,
+            'Gender'     => ucfirst($gender),
+            'Mobile No.' => $mobile,
+            'Phone No'   => $phone,
+            'Email'      => $email,
+            'Address'    => $address,
+        ]);
 
         $this->mailer->send(
             ['pujan.majumdar@coldwellbanker.in'],
@@ -732,5 +732,19 @@ class Enquiry extends BaseController
         $v = $this->request->getPost($key);
 
         return is_string($v) ? $v : '';
+    }
+
+    /**
+     * Body of a lead notification in the branded email layout (app/Views/emails/lead.php).
+     * Rows whose value is null are left out; values are plain text and escaped by the view.
+     *
+     * @param array<string, string|null> $rows Label => value
+     */
+    private function leadEmail(string $title, array $rows): string
+    {
+        return view('emails/lead', [
+            'title' => $title,
+            'rows'  => array_filter($rows, static fn ($v): bool => $v !== null),
+        ], ['saveData' => false]);
     }
 }
